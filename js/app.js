@@ -1,6 +1,7 @@
 /* Gestão Financeira Pessoal — dados em localStorage */
 
 const STORAGE_KEY = "fgp_data_v1";
+const THEME_KEY = "fgp_theme";
 
 let lancamentos = [];
 let editandoId = null;
@@ -440,6 +441,30 @@ document.getElementById("btnLimpar").addEventListener("click", () => {
   }
 });
 
+/* ---------- tema / cor de fundo ---------- */
+
+function aplicarTema(tema) {
+  const validos = ["escuro", "claro", "azul", "verde", "roxo"];
+  if (!validos.includes(tema)) tema = "escuro"; // padrão: escuro
+  document.body.dataset.theme = tema;
+  localStorage.setItem(THEME_KEY, tema);
+  const sel = document.getElementById("themeSelect");
+  if (sel) sel.value = tema;
+  atualizarCoresChart();
+}
+
+function atualizarCoresChart() {
+  if (typeof Chart === "undefined") return;
+  const estilos = getComputedStyle(document.body);
+  Chart.defaults.color = estilos.getPropertyValue("--muted").trim() || "#94a3b8";
+  Chart.defaults.borderColor = estilos.getPropertyValue("--border").trim() || "#334155";
+}
+
+document.getElementById("themeSelect").addEventListener("change", (e) => {
+  aplicarTema(e.target.value);
+  renderTudo();
+});
+
 /* ---------- inicialização ---------- */
 
 function renderTudo() {
@@ -452,5 +477,6 @@ document.getElementById("monthFilter").value = mesAtual();
 document.getElementById("monthFilter").addEventListener("input", renderDashboard);
 
 carregar();
+aplicarTema(localStorage.getItem(THEME_KEY));
 limparForm();
 renderTudo();
