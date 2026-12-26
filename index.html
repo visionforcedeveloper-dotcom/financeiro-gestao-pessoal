@@ -11,43 +11,44 @@
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <div class="logo-icon">📊</div>
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
       <span class="logo-text">FinancePro</span>
     </div>
 
     <nav class="sidebar-nav">
       <a href="#" class="nav-item active" data-page="dashboard">
-        <span class="nav-icon">🏠</span><span>Dashboard</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </span>
+        <span>Dashboard</span>
       </a>
       <a href="#" class="nav-item" data-page="receitas">
-        <span class="nav-icon">↗</span><span>Receitas</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </span>
+        <span>Receitas</span>
       </a>
       <a href="#" class="nav-item" data-page="despesas">
-        <span class="nav-icon">↙</span><span>Despesas</span>
-      </a>
-      <a href="#" class="nav-item" data-page="contas">
-        <span class="nav-icon">🗂</span><span>Contas</span>
-      </a>
-      <a href="#" class="nav-item" data-page="relatorios">
-        <span class="nav-icon">📈</span><span>Relatórios</span>
-      </a>
-      <a href="#" class="nav-item" data-page="backup">
-        <span class="nav-icon">⚙</span><span>Configurações</span>
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+        </span>
+        <span>Despesas</span>
       </a>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="profile-box">
+      <div class="profile-box" id="btnEditProfile">
         <div class="avatar" id="sidebarAvatar">JV</div>
         <div class="profile-info">
           <span class="profile-name" id="sidebarNome">Usuário</span>
-          <span class="profile-plan">⭐ Premium</span>
+          <span class="profile-plan">Premium</span>
         </div>
-        <button class="profile-edit" id="btnEditProfile" title="Editar perfil">›</button>
+        <span class="nav-icon profile-cog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
       </div>
-      <a href="#" class="nav-item sair" id="btnLimpar">
-        <span class="nav-icon">⇤</span><span>Sair</span>
-      </a>
     </div>
   </aside>
 
@@ -61,14 +62,24 @@
         <p>Aqui está um resumo das suas finanças.</p>
       </div>
       <div class="topbar-actions">
-        <div class="month-picker" id="monthPickerBtn">
-          <span class="cal-icon">📅</span>
+        <div class="month-picker">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
           <span id="monthLabel">Junho de 2025</span>
-          <span class="arrow">▾</span>
+          <span class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
           <input type="month" id="monthFilter" />
         </div>
-        <button class="btn-action receita" id="btnNovaReceita">+ Receita</button>
-        <button class="btn-action despesa" id="btnNovaDespesa">− Despesa</button>
+        <button class="btn-action receita" id="btnNovaReceita">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Receita
+        </button>
+        <button class="btn-action despesa" id="btnNovaDespesa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Despesa
+        </button>
       </div>
     </header>
 
@@ -77,11 +88,12 @@
 
       <!-- DASHBOARD -->
       <section class="page active" id="page-dashboard">
-
         <div class="metric-cards">
           <div class="mcard green">
             <div class="mcard-head">
-              <span class="mcard-icon">↗</span>
+              <div class="mcard-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
               <span class="mcard-title">Receitas</span>
             </div>
             <div class="mcard-value" id="mcReceita">R$ 0,00</div>
@@ -92,7 +104,9 @@
           </div>
           <div class="mcard red">
             <div class="mcard-head">
-              <span class="mcard-icon">↙</span>
+              <div class="mcard-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              </div>
               <span class="mcard-title">Despesas</span>
             </div>
             <div class="mcard-value" id="mcDespesa">R$ 0,00</div>
@@ -103,7 +117,9 @@
           </div>
           <div class="mcard blue">
             <div class="mcard-head">
-              <span class="mcard-icon">💰</span>
+              <div class="mcard-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
               <span class="mcard-title">Saldo do Mês</span>
             </div>
             <div class="mcard-value" id="mcSaldo">R$ 0,00</div>
@@ -114,7 +130,9 @@
           </div>
           <div class="mcard amber">
             <div class="mcard-head">
-              <span class="mcard-icon">⏱</span>
+              <div class="mcard-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
               <span class="mcard-title">A Pagar</span>
             </div>
             <div class="mcard-value" id="mcAPagar">R$ 0,00</div>
@@ -125,12 +143,14 @@
           </div>
           <div class="mcard purple">
             <div class="mcard-head">
-              <span class="mcard-icon">⚠</span>
+              <div class="mcard-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
               <span class="mcard-title">Vencidas</span>
             </div>
             <div class="mcard-value" id="mcVencidas">R$ 0,00</div>
             <div class="mcard-foot">
-              <span class="mcard-sub" id="mcVencidasSub">Tudo em dia! 🎉</span>
+              <span class="mcard-sub" id="mcVencidasSub">Tudo em dia!</span>
               <canvas class="sparkline" id="spkVencidas" width="80" height="30"></canvas>
             </div>
           </div>
@@ -138,12 +158,17 @@
 
         <div class="chart-block">
           <div class="chart-header">
-            <div class="chart-title"><span>📊</span> Receitas x Despesas</div>
+            <div class="chart-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Receitas x Despesas
+            </div>
             <div class="chart-periods">
-              <button class="period active" data-meses="12">12 meses</button>
-              <button class="period" data-meses="6">6 meses</button>
+              <button class="period active" data-meses="0">Mês atual</button>
               <button class="period" data-meses="3">3 meses</button>
-              <button class="period" data-ano="true">Ano atual</button>
+              <button class="period" data-meses="6">6 meses</button>
+              <button class="period" data-meses="12">12 meses</button>
+              <button class="period" data-meses="24">24 meses</button>
+              <button class="period" data-meses="36">36 meses</button>
             </div>
           </div>
           <canvas id="chartLinha" height="130"></canvas>
@@ -152,7 +177,10 @@
         <div class="bottom-row">
           <div class="chart-block half">
             <div class="chart-header">
-              <div class="chart-title"><span>🥧</span> Despesas por Categoria</div>
+              <div class="chart-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                Despesas por Categoria
+              </div>
             </div>
             <div class="donut-row">
               <div class="donut-wrap">
@@ -168,8 +196,11 @@
 
           <div class="chart-block half">
             <div class="chart-header">
-              <div class="chart-title"><span>📅</span> Próximas Contas</div>
-              <button class="link-btn" data-page="contas">Ver todas →</button>
+              <div class="chart-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Próximas Contas
+              </div>
+              <button class="link-btn" data-page="despesas">Ver todas →</button>
             </div>
             <ul class="next-bills" id="nextBills"></ul>
             <p class="empty-hint" id="nextBillsEmpty">Nenhuma conta pendente.</p>
@@ -181,14 +212,22 @@
       <section class="page" id="page-receitas">
         <div class="page-header">
           <h2>Receitas</h2>
-          <button class="btn-action receita" id="btnNovaReceitaPage">+ Nova Receita</button>
+          <button class="btn-action receita" id="btnNovaReceitaPage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nova Receita
+          </button>
         </div>
         <div class="filters">
-          <input type="search" id="filtroReceitaBusca" placeholder="Buscar..." />
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="filtroReceitaBusca" placeholder="Buscar receita..." />
+          </div>
         </div>
         <div class="table-block">
           <table class="table" id="tabelaReceitas">
-            <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <thead>
+              <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th class="col-actions">Ações</th></tr>
+            </thead>
             <tbody></tbody>
           </table>
           <p class="empty-hint" id="emptyReceitas">Nenhuma receita cadastrada.</p>
@@ -199,96 +238,35 @@
       <section class="page" id="page-despesas">
         <div class="page-header">
           <h2>Despesas</h2>
-          <button class="btn-action despesa" id="btnNovaDespesaPage">+ Nova Despesa</button>
+          <button class="btn-action despesa" id="btnNovaDespesaPage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nova Despesa
+          </button>
         </div>
         <div class="filters">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="filtroDespesaBusca" placeholder="Buscar despesa..." />
+          </div>
           <select id="filtroDespesaStatus">
-            <option value="">Todos</option>
+            <option value="">Todos os status</option>
             <option value="pendente">Pendentes</option>
             <option value="pago">Pagas</option>
+            <option value="vencida">Vencidas</option>
           </select>
-          <input type="search" id="filtroDespesaBusca" placeholder="Buscar..." />
+          <select id="filtroDespesaMes">
+            <option value="">Todos os meses</option>
+          </select>
         </div>
+        <div class="despesas-summary" id="despesasSummary"></div>
         <div class="table-block">
           <table class="table" id="tabelaDespesas">
-            <thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <thead>
+              <tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th class="col-actions">Ações</th></tr>
+            </thead>
             <tbody></tbody>
           </table>
           <p class="empty-hint" id="emptyDespesas">Nenhuma despesa cadastrada.</p>
-        </div>
-      </section>
-
-      <!-- CONTAS -->
-      <section class="page" id="page-contas">
-        <div class="page-header">
-          <h2>Contas a Pagar</h2>
-        </div>
-        <div class="table-block">
-          <table class="table" id="tabelaContas">
-            <thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
-            <tbody></tbody>
-          </table>
-          <p class="empty-hint" id="emptyContas">Nenhuma conta a pagar.</p>
-        </div>
-      </section>
-
-      <!-- RELATÓRIOS -->
-      <section class="page" id="page-relatorios">
-        <div class="page-header">
-          <h2>Relatórios</h2>
-          <button class="btn-ghost" id="btnExportCsv">⬇ Exportar CSV</button>
-        </div>
-        <div class="table-block">
-          <table class="table" id="tabelaRelatorio">
-            <thead><tr><th>Mês</th><th class="num">Receitas</th><th class="num">Despesas</th><th class="num">Saldo</th><th class="num">Pendentes</th><th class="num">Pago %</th></tr></thead>
-            <tbody></tbody>
-          </table>
-          <p class="empty-hint" id="emptyRelatorio">Sem dados.</p>
-        </div>
-        <div class="chart-block" style="margin-top:20px">
-          <div class="chart-header"><div class="chart-title">Evolução do Saldo</div></div>
-          <canvas id="chartSobra" height="120"></canvas>
-        </div>
-      </section>
-
-      <!-- CONFIGURAÇÕES (backup + tema + perfil) -->
-      <section class="page" id="page-backup">
-        <div class="page-header"><h2>Configurações</h2></div>
-
-        <div class="settings-grid">
-          <div class="settings-card">
-            <h3>Perfil</h3>
-            <label>Nome
-              <input type="text" id="cfgNome" placeholder="Seu nome" />
-            </label>
-            <button class="btn-ghost" id="btnSalvarPerfil">Salvar nome</button>
-          </div>
-
-          <div class="settings-card">
-            <h3>Cor de fundo</h3>
-            <div class="theme-swatches">
-              <button class="swatch" data-theme="escuro" title="Escuro">🌑 Escuro</button>
-              <button class="swatch" data-theme="claro" title="Claro">☀️ Claro</button>
-              <button class="swatch" data-theme="azul" title="Azul">🌊 Azul</button>
-              <button class="swatch" data-theme="verde" title="Verde">🌿 Verde</button>
-              <button class="swatch" data-theme="roxo" title="Roxo">🔮 Roxo</button>
-            </div>
-          </div>
-
-          <div class="settings-card">
-            <h3>Backup de dados</h3>
-            <p class="hint">Dados salvos no navegador. Exporte periodicamente.</p>
-            <div class="btn-row">
-              <button class="btn-action receita" id="btnExportJson">⬇ Exportar JSON</button>
-              <button class="btn-ghost" id="btnImportJson">⬆ Importar JSON</button>
-              <input type="file" id="fileImport" accept="application/json" hidden />
-            </div>
-          </div>
-
-          <div class="settings-card danger-zone">
-            <h3>Zona de perigo</h3>
-            <button class="btn-danger" id="btnApagarTudo">🗑 Apagar todos os dados</button>
-          </div>
         </div>
       </section>
 
@@ -300,7 +278,9 @@
     <div class="modal">
       <div class="modal-header">
         <h3 id="modalTitulo">Novo Lançamento</h3>
-        <button class="modal-close" id="modalClose">✕</button>
+        <button class="modal-close" id="modalClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <form id="formLancamento" class="modal-form" novalidate>
         <input type="hidden" id="fId" />
@@ -309,37 +289,134 @@
         <label>Descrição *
           <input type="text" id="fDescricao" placeholder="Ex.: Aluguel, Salário…" required />
         </label>
+
         <div class="form-row">
           <label>Valor (R$) *
             <input type="number" id="fValor" step="0.01" min="0.01" required />
           </label>
-          <label>Data *
-            <input type="date" id="fData" required />
-          </label>
-        </div>
-        <div class="form-row">
           <label>Categoria
             <input type="text" id="fCategoria" list="categorias" placeholder="Ex.: Casa, Lazer" />
             <datalist id="categorias"></datalist>
           </label>
-          <label>Repetir mensalmente
-            <select id="fRepetir">
-              <option value="1">Não (único)</option>
-              <option value="3">3 meses</option>
-              <option value="6">6 meses</option>
-              <option value="12">12 meses</option>
-            </select>
+        </div>
+
+        <!-- campos só para despesa -->
+        <div id="secaoDespesa">
+          <div class="form-section-title">Recorrência</div>
+          <label class="check-label" id="labelRecorrente">
+            <input type="checkbox" id="fRecorrente" />
+            <span>Despesa recorrente (sem data de fim definida)</span>
+          </label>
+
+          <div class="form-row" id="rowDatas">
+            <label id="labelDataInicio">Data de início *
+              <input type="date" id="fData" />
+            </label>
+            <label id="labelVencimento">
+              <span>Dia de vencimento <span class="optional">(opcional)</span></span>
+              <input type="number" id="fDiaVenc" min="1" max="31" placeholder="Ex.: 10" />
+            </label>
+          </div>
+
+          <div class="form-row" id="rowDataFim">
+            <label id="labelDataFim">
+              <span>Data de fim <span class="optional">(opcional)</span></span>
+              <input type="date" id="fDataFim" />
+            </label>
+            <label id="labelRepetir">Repetir por
+              <select id="fRepetir">
+                <option value="1">Não repetir (único)</option>
+                <option value="3">3 meses</option>
+                <option value="6">6 meses</option>
+                <option value="12">12 meses</option>
+                <option value="24">24 meses</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- data simples só para receita -->
+        <div id="secaoReceita" style="display:none">
+          <label>Data *
+            <input type="date" id="fDataReceita" />
           </label>
         </div>
+
         <label class="check-label">
           <input type="checkbox" id="fPago" />
           <span id="fPagoLabel">Já está pago / recebido</span>
         </label>
+
         <div class="modal-actions">
           <button type="button" class="btn-ghost" id="btnModalCancel">Cancelar</button>
           <button type="submit" class="btn-action receita" id="btnModalSave">Salvar</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL PERFIL / CONFIGURAÇÕES -->
+  <div class="modal-overlay" id="modalConfig" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Configurações</h3>
+        <button class="modal-close" id="modalConfigClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-form">
+        <label>Seu nome
+          <input type="text" id="cfgNome" placeholder="Ex.: João Vitor" />
+        </label>
+
+        <div class="cfg-section">
+          <span class="cfg-label">Cor de fundo</span>
+          <div class="theme-swatches">
+            <button class="swatch active" data-theme="escuro">
+              <span class="swatch-dot" style="background:#0d1117"></span>Escuro
+            </button>
+            <button class="swatch" data-theme="claro">
+              <span class="swatch-dot" style="background:#f0f4f8;border:1px solid #ccc"></span>Claro
+            </button>
+            <button class="swatch" data-theme="azul">
+              <span class="swatch-dot" style="background:#071428"></span>Azul
+            </button>
+            <button class="swatch" data-theme="verde">
+              <span class="swatch-dot" style="background:#071a0f"></span>Verde
+            </button>
+            <button class="swatch" data-theme="roxo">
+              <span class="swatch-dot" style="background:#100a20"></span>Roxo
+            </button>
+          </div>
+        </div>
+
+        <div class="cfg-section">
+          <span class="cfg-label">Backup de dados</span>
+          <div class="btn-row">
+            <button class="btn-action receita" id="btnExportJson">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exportar JSON
+            </button>
+            <button class="btn-ghost" id="btnImportJson">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Importar JSON
+            </button>
+            <input type="file" id="fileImport" accept="application/json" hidden />
+          </div>
+        </div>
+
+        <div class="cfg-section">
+          <button class="btn-danger" id="btnApagarTudo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            Apagar todos os dados
+          </button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="btnConfigCancel">Fechar</button>
+          <button type="button" class="btn-action receita" id="btnSalvarPerfil">Salvar nome</button>
+        </div>
+      </div>
     </div>
   </div>
 
