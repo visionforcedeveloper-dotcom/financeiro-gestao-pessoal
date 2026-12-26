@@ -1,0 +1,193 @@
+:root {
+  --bg: #f4f6fb;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --receita: #16a34a;
+  --despesa: #dc2626;
+  --sobra: #2563eb;
+  --pendente: #d97706;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 { font-size: 1.25rem; margin: 0; }
+
+.toolbar { display: flex; align-items: center; gap: 8px; }
+.toolbar label { font-size: .85rem; color: var(--muted); }
+
+input, select, button { font: inherit; }
+
+input, select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px 0;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: #e8ecf4;
+  cursor: pointer;
+}
+
+.tab.active { background: var(--panel); font-weight: 600; }
+
+main { padding: 20px 24px 48px; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--muted);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.card-value { font-size: 1.5rem; font-weight: 700; }
+.card-sub { font-size: .8rem; color: var(--muted); }
+
+.card.receita { border-left-color: var(--receita); }
+.card.receita .card-value { color: var(--receita); }
+.card.despesa { border-left-color: var(--despesa); }
+.card.despesa .card-value { color: var(--despesa); }
+.card.sobra { border-left-color: var(--sobra); }
+.card.sobra .card-value { color: var(--sobra); }
+.card.pendente { border-left-color: var(--pendente); }
+.card.pendente .card-value { color: var(--pendente); }
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.chart-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.chart-box.wide { margin-bottom: 20px; }
+.chart-box h3 { margin: 0 0 12px; font-size: 1rem; }
+
+.box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.box h3 { margin: 0 0 12px; font-size: 1rem; }
+
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th, .table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.table th { color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; }
+.table .num { text-align: right; }
+.table .actions { text-align: right; white-space: nowrap; }
+.table tr.pendente td { background: #fffbeb; }
+
+.empty { color: var(--muted); font-size: .9rem; }
+
+.tipo-receita { color: var(--receita); font-weight: 600; }
+.tipo-despesa { color: var(--despesa); font-weight: 600; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.badge.pago { background: #dcfce7; color: var(--receita); }
+.badge.pendente { background: #fef3c7; color: var(--pendente); }
+
+.form {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.form label { display: flex; flex-direction: column; gap: 6px; font-size: .82rem; color: var(--muted); }
+.form label input, .form label select { width: 100%; }
+.form label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--text); }
+
+.form-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn.primary { background: var(--sobra); color: #fff; }
+.btn.ghost { background: transparent; border-color: var(--border); color: var(--text); }
+.btn.danger { background: transparent; border-color: var(--despesa); color: var(--despesa); }
+.btn.mini { padding: 3px 8px; font-size: .78rem; border-radius: 6px; }
+.btn.mini.link { background: transparent; border: none; color: var(--sobra); cursor: pointer; font-weight: 600; }
+.btn.mini.toggle { background: #fef3c7; color: var(--pendente); }
+.btn.mini.del { background: transparent; border: none; color: var(--despesa); }
+
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.filters input[type="search"] { flex: 1; min-width: 200px; }
+
+@media (max-width: 640px) {
+  main, .tabs, .topbar { padding-left: 12px; padding-right: 12px; }
+  .card-value { font-size: 1.2rem; }
+}

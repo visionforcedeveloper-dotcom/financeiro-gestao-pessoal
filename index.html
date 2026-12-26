@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financeiro · Gestão Pessoal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>💰 Gestão Financeira Pessoal</h1>
+    <div class="toolbar">
+      <label for="monthFilter">Mês de referência</label>
+      <input type="month" id="monthFilter" />
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="lancamentos">Lançamentos</button>
+    <button class="tab" data-tab="relatorios">Relatórios</button>
+    <button class="tab" data-tab="backup">Backup</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="tab-dashboard" class="panel active">
+      <div class="cards">
+        <div class="card receita">
+          <span class="card-label">Receitas (entradas)</span>
+          <span class="card-value" id="cardReceita">R$ 0,00</span>
+        </div>
+        <div class="card despesa">
+          <span class="card-label">Despesas (contas a pagar)</span>
+          <span class="card-value" id="cardDespesa">R$ 0,00</span>
+        </div>
+        <div class="card sobra">
+          <span class="card-label">Sobra (receitas − despesas)</span>
+          <span class="card-value" id="cardSobra">R$ 0,00</span>
+        </div>
+        <div class="card pendente">
+          <span class="card-label">Pendentes</span>
+          <span class="card-value" id="cardPendente">R$ 0,00</span>
+          <span class="card-sub" id="cardPendenteInfo">0 contas em aberto</span>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-box">
+          <h3>Despesas por categoria (mês)</h3>
+          <canvas id="chartCategorias" height="260"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Receitas × Despesas × Sobra (últimos 6 meses)</h3>
+          <canvas id="chartHistorico" height="260"></canvas>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Contas do mês</h3>
+        <table class="table" id="tabelaMes">
+          <thead>
+            <tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th class="actions">Ações</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" id="emptyMes">Nenhuma conta lançada neste mês.</p>
+      </div>
+    </section>
+
+    <!-- LANÇAMENTOS -->
+    <section id="tab-lancamentos" class="panel">
+      <form id="formLancamento" class="form">
+        <div class="form-grid">
+          <label>Tipo
+            <select id="fTipo" required>
+              <option value="despesa">Despesa (conta a pagar)</option>
+              <option value="receita">Receita (entrada)</option>
+            </select>
+          </label>
+          <label>Descrição
+            <input type="text" id="fDescricao" placeholder="Ex.: Energia, Salário, Aluguel" required />
+          </label>
+          <label>Valor (R$)
+            <input type="number" id="fValor" step="0.01" min="0.01" required />
+          </label>
+          <label>Data
+            <input type="date" id="fData" required />
+          </label>
+          <label>Categoria
+            <input type="text" id="fCategoria" list="categorias" placeholder="Ex.: Casa, Transporte" />
+            <datalist id="categorias"></datalist>
+          </label>
+          <label>Repetir mensalmente
+            <select id="fRepetir">
+              <option value="1">Não (lançamento único)</option>
+              <option value="3">Sim, por 3 meses</option>
+              <option value="6">Sim, por 6 meses</option>
+              <option value="12">Sim, por 12 meses</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="fPago" /> Já está pago / recebido
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="btnSalvar">Adicionar lançamento</button>
+          <button type="button" class="btn ghost" id="btnCancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="filters">
+        <select id="filtroTipo">
+          <option value="">Todos os tipos</option>
+          <option value="receita">Receitas</option>
+          <option value="despesa">Despesas</option>
+        </select>
+        <select id="filtroStatus">
+          <option value="">Todos os status</option>
+          <option value="pago">Pagos</option>
+          <option value="pendente">Pendentes</option>
+        </select>
+        <input type="search" id="filtroBusca" placeholder="Buscar descrição ou categoria..." />
+      </div>
+
+      <div class="box">
+        <h3>Lançamentos</h3>
+        <table class="table" id="tabelaLancamentos">
+          <thead>
+            <tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th class="actions">Ações</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" id="emptyLancamentos">Nenhum lançamento cadastrado.</p>
+      </div>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section id="tab-relatorios" class="panel">
+      <div class="box">
+        <h3>Fechamento por mês</h3>
+        <table class="table" id="tabelaRelatorio">
+          <thead>
+            <tr><th>Mês</th><th class="num">Receitas</th><th class="num">Despesas</th><th class="num">Sobra</th><th class="num">Pendentes</th><th class="num">Pago %</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" id="emptyRelatorio">Sem dados para relatório.</p>
+      </div>
+      <div class="box chart-box wide">
+        <h3>Evolução da sobra por mês</h3>
+        <canvas id="chartSobra" height="200"></canvas>
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" id="btnExportCsv">Exportar lançamentos (CSV)</button>
+      </div>
+    </section>
+
+    <!-- BACKUP -->
+    <section id="tab-backup" class="panel">
+      <div class="box">
+        <h3>Backup dos dados</h3>
+        <p>Os dados ficam salvos no navegador (localStorage). Faça backup periódico em arquivo para não perder o histórico.</p>
+        <div class="form-actions">
+          <button class="btn primary" id="btnExportJson">Exportar backup (JSON)</button>
+          <button class="btn ghost" id="btnImportJson">Importar backup (JSON)</button>
+          <input type="file" id="fileImport" accept="application/json" hidden />
+          <button class="btn danger" id="btnLimpar">Apagar todos os dados</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
