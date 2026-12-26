@@ -3,181 +3,345 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Financeiro · Gestão Pessoal</title>
+  <title>FinancePro</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
-  <header class="topbar">
-    <h1>💰 Gestão Financeira Pessoal</h1>
-    <div class="toolbar">
-      <label for="themeSelect">Cor de fundo</label>
-      <select id="themeSelect">
-        <option value="escuro">Escuro (padrão)</option>
-        <option value="claro">Claro</option>
-        <option value="azul">Azul</option>
-        <option value="verde">Verde</option>
-        <option value="roxo">Roxo</option>
-      </select>
-      <label for="monthFilter">Mês de referência</label>
-      <input type="month" id="monthFilter" />
+<body data-theme="escuro">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">📊</div>
+      <span class="logo-text">FinancePro</span>
     </div>
-  </header>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="dashboard">Dashboard</button>
-    <button class="tab" data-tab="lancamentos">Lançamentos</button>
-    <button class="tab" data-tab="relatorios">Relatórios</button>
-    <button class="tab" data-tab="backup">Backup</button>
-  </nav>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">🏠</span><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="receitas">
+        <span class="nav-icon">↗</span><span>Receitas</span>
+      </a>
+      <a href="#" class="nav-item" data-page="despesas">
+        <span class="nav-icon">↙</span><span>Despesas</span>
+      </a>
+      <a href="#" class="nav-item" data-page="contas">
+        <span class="nav-icon">🗂</span><span>Contas</span>
+      </a>
+      <a href="#" class="nav-item" data-page="relatorios">
+        <span class="nav-icon">📈</span><span>Relatórios</span>
+      </a>
+      <a href="#" class="nav-item" data-page="backup">
+        <span class="nav-icon">⚙</span><span>Configurações</span>
+      </a>
+    </nav>
 
-  <main>
-    <!-- DASHBOARD -->
-    <section id="tab-dashboard" class="panel active">
-      <div class="cards">
-        <div class="card receita">
-          <span class="card-label">Receitas (entradas)</span>
-          <span class="card-value" id="cardReceita">R$ 0,00</span>
+    <div class="sidebar-footer">
+      <div class="profile-box">
+        <div class="avatar" id="sidebarAvatar">JV</div>
+        <div class="profile-info">
+          <span class="profile-name" id="sidebarNome">Usuário</span>
+          <span class="profile-plan">⭐ Premium</span>
         </div>
-        <div class="card despesa">
-          <span class="card-label">Despesas (contas a pagar)</span>
-          <span class="card-value" id="cardDespesa">R$ 0,00</span>
-        </div>
-        <div class="card sobra">
-          <span class="card-label">Sobra (receitas − despesas)</span>
-          <span class="card-value" id="cardSobra">R$ 0,00</span>
-        </div>
-        <div class="card pendente">
-          <span class="card-label">Pendentes</span>
-          <span class="card-value" id="cardPendente">R$ 0,00</span>
-          <span class="card-sub" id="cardPendenteInfo">0 contas em aberto</span>
-        </div>
+        <button class="profile-edit" id="btnEditProfile" title="Editar perfil">›</button>
       </div>
+      <a href="#" class="nav-item sair" id="btnLimpar">
+        <span class="nav-icon">⇤</span><span>Sair</span>
+      </a>
+    </div>
+  </aside>
 
-      <div class="charts">
-        <div class="chart-box">
-          <h3>Despesas por categoria (mês)</h3>
-          <canvas id="chartCategorias" height="260"></canvas>
-        </div>
-        <div class="chart-box">
-          <h3>Receitas × Despesas × Sobra (últimos 6 meses)</h3>
-          <canvas id="chartHistorico" height="260"></canvas>
-        </div>
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="main-wrap">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Olá, <span id="headerNome">João</span>! 👋</h1>
+        <p>Aqui está um resumo das suas finanças.</p>
       </div>
-
-      <div class="box">
-        <h3>Contas do mês</h3>
-        <table class="table" id="tabelaMes">
-          <thead>
-            <tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th class="actions">Ações</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-        <p class="empty" id="emptyMes">Nenhuma conta lançada neste mês.</p>
+      <div class="topbar-actions">
+        <div class="month-picker" id="monthPickerBtn">
+          <span class="cal-icon">📅</span>
+          <span id="monthLabel">Junho de 2025</span>
+          <span class="arrow">▾</span>
+          <input type="month" id="monthFilter" />
+        </div>
+        <button class="btn-action receita" id="btnNovaReceita">+ Receita</button>
+        <button class="btn-action despesa" id="btnNovaDespesa">− Despesa</button>
       </div>
-    </section>
+    </header>
 
-    <!-- LANÇAMENTOS -->
-    <section id="tab-lancamentos" class="panel">
-      <form id="formLancamento" class="form">
-        <div class="form-grid">
-          <label>Tipo
-            <select id="fTipo" required>
-              <option value="despesa">Despesa (conta a pagar)</option>
-              <option value="receita">Receita (entrada)</option>
-            </select>
-          </label>
-          <label>Descrição
-            <input type="text" id="fDescricao" placeholder="Ex.: Energia, Salário, Aluguel" required />
-          </label>
-          <label>Valor (R$)
+    <!-- PAGES -->
+    <div class="pages">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+
+        <div class="metric-cards">
+          <div class="mcard green">
+            <div class="mcard-head">
+              <span class="mcard-icon">↗</span>
+              <span class="mcard-title">Receitas</span>
+            </div>
+            <div class="mcard-value" id="mcReceita">R$ 0,00</div>
+            <div class="mcard-foot">
+              <span class="mcard-delta" id="mcReceitaDelta">—</span>
+              <canvas class="sparkline" id="spkReceita" width="80" height="30"></canvas>
+            </div>
+          </div>
+          <div class="mcard red">
+            <div class="mcard-head">
+              <span class="mcard-icon">↙</span>
+              <span class="mcard-title">Despesas</span>
+            </div>
+            <div class="mcard-value" id="mcDespesa">R$ 0,00</div>
+            <div class="mcard-foot">
+              <span class="mcard-delta" id="mcDespesaDelta">—</span>
+              <canvas class="sparkline" id="spkDespesa" width="80" height="30"></canvas>
+            </div>
+          </div>
+          <div class="mcard blue">
+            <div class="mcard-head">
+              <span class="mcard-icon">💰</span>
+              <span class="mcard-title">Saldo do Mês</span>
+            </div>
+            <div class="mcard-value" id="mcSaldo">R$ 0,00</div>
+            <div class="mcard-foot">
+              <span class="mcard-delta" id="mcSaldoDelta">—</span>
+              <canvas class="sparkline" id="spkSaldo" width="80" height="30"></canvas>
+            </div>
+          </div>
+          <div class="mcard amber">
+            <div class="mcard-head">
+              <span class="mcard-icon">⏱</span>
+              <span class="mcard-title">A Pagar</span>
+            </div>
+            <div class="mcard-value" id="mcAPagar">R$ 0,00</div>
+            <div class="mcard-foot">
+              <span class="mcard-sub" id="mcAPagarSub">0 contas</span>
+              <canvas class="sparkline" id="spkAPagar" width="80" height="30"></canvas>
+            </div>
+          </div>
+          <div class="mcard purple">
+            <div class="mcard-head">
+              <span class="mcard-icon">⚠</span>
+              <span class="mcard-title">Vencidas</span>
+            </div>
+            <div class="mcard-value" id="mcVencidas">R$ 0,00</div>
+            <div class="mcard-foot">
+              <span class="mcard-sub" id="mcVencidasSub">Tudo em dia! 🎉</span>
+              <canvas class="sparkline" id="spkVencidas" width="80" height="30"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-block">
+          <div class="chart-header">
+            <div class="chart-title"><span>📊</span> Receitas x Despesas</div>
+            <div class="chart-periods">
+              <button class="period active" data-meses="12">12 meses</button>
+              <button class="period" data-meses="6">6 meses</button>
+              <button class="period" data-meses="3">3 meses</button>
+              <button class="period" data-ano="true">Ano atual</button>
+            </div>
+          </div>
+          <canvas id="chartLinha" height="130"></canvas>
+        </div>
+
+        <div class="bottom-row">
+          <div class="chart-block half">
+            <div class="chart-header">
+              <div class="chart-title"><span>🥧</span> Despesas por Categoria</div>
+            </div>
+            <div class="donut-row">
+              <div class="donut-wrap">
+                <canvas id="chartDonut" width="160" height="160"></canvas>
+                <div class="donut-center">
+                  <div class="donut-total" id="donutTotal">R$ 0</div>
+                  <div class="donut-label">Total</div>
+                </div>
+              </div>
+              <ul class="cat-list" id="catList"></ul>
+            </div>
+          </div>
+
+          <div class="chart-block half">
+            <div class="chart-header">
+              <div class="chart-title"><span>📅</span> Próximas Contas</div>
+              <button class="link-btn" data-page="contas">Ver todas →</button>
+            </div>
+            <ul class="next-bills" id="nextBills"></ul>
+            <p class="empty-hint" id="nextBillsEmpty">Nenhuma conta pendente.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECEITAS -->
+      <section class="page" id="page-receitas">
+        <div class="page-header">
+          <h2>Receitas</h2>
+          <button class="btn-action receita" id="btnNovaReceitaPage">+ Nova Receita</button>
+        </div>
+        <div class="filters">
+          <input type="search" id="filtroReceitaBusca" placeholder="Buscar..." />
+        </div>
+        <div class="table-block">
+          <table class="table" id="tabelaReceitas">
+            <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-hint" id="emptyReceitas">Nenhuma receita cadastrada.</p>
+        </div>
+      </section>
+
+      <!-- DESPESAS -->
+      <section class="page" id="page-despesas">
+        <div class="page-header">
+          <h2>Despesas</h2>
+          <button class="btn-action despesa" id="btnNovaDespesaPage">+ Nova Despesa</button>
+        </div>
+        <div class="filters">
+          <select id="filtroDespesaStatus">
+            <option value="">Todos</option>
+            <option value="pendente">Pendentes</option>
+            <option value="pago">Pagas</option>
+          </select>
+          <input type="search" id="filtroDespesaBusca" placeholder="Buscar..." />
+        </div>
+        <div class="table-block">
+          <table class="table" id="tabelaDespesas">
+            <thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-hint" id="emptyDespesas">Nenhuma despesa cadastrada.</p>
+        </div>
+      </section>
+
+      <!-- CONTAS -->
+      <section class="page" id="page-contas">
+        <div class="page-header">
+          <h2>Contas a Pagar</h2>
+        </div>
+        <div class="table-block">
+          <table class="table" id="tabelaContas">
+            <thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-hint" id="emptyContas">Nenhuma conta a pagar.</p>
+        </div>
+      </section>
+
+      <!-- RELATÓRIOS -->
+      <section class="page" id="page-relatorios">
+        <div class="page-header">
+          <h2>Relatórios</h2>
+          <button class="btn-ghost" id="btnExportCsv">⬇ Exportar CSV</button>
+        </div>
+        <div class="table-block">
+          <table class="table" id="tabelaRelatorio">
+            <thead><tr><th>Mês</th><th class="num">Receitas</th><th class="num">Despesas</th><th class="num">Saldo</th><th class="num">Pendentes</th><th class="num">Pago %</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-hint" id="emptyRelatorio">Sem dados.</p>
+        </div>
+        <div class="chart-block" style="margin-top:20px">
+          <div class="chart-header"><div class="chart-title">Evolução do Saldo</div></div>
+          <canvas id="chartSobra" height="120"></canvas>
+        </div>
+      </section>
+
+      <!-- CONFIGURAÇÕES (backup + tema + perfil) -->
+      <section class="page" id="page-backup">
+        <div class="page-header"><h2>Configurações</h2></div>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Perfil</h3>
+            <label>Nome
+              <input type="text" id="cfgNome" placeholder="Seu nome" />
+            </label>
+            <button class="btn-ghost" id="btnSalvarPerfil">Salvar nome</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Cor de fundo</h3>
+            <div class="theme-swatches">
+              <button class="swatch" data-theme="escuro" title="Escuro">🌑 Escuro</button>
+              <button class="swatch" data-theme="claro" title="Claro">☀️ Claro</button>
+              <button class="swatch" data-theme="azul" title="Azul">🌊 Azul</button>
+              <button class="swatch" data-theme="verde" title="Verde">🌿 Verde</button>
+              <button class="swatch" data-theme="roxo" title="Roxo">🔮 Roxo</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Backup de dados</h3>
+            <p class="hint">Dados salvos no navegador. Exporte periodicamente.</p>
+            <div class="btn-row">
+              <button class="btn-action receita" id="btnExportJson">⬇ Exportar JSON</button>
+              <button class="btn-ghost" id="btnImportJson">⬆ Importar JSON</button>
+              <input type="file" id="fileImport" accept="application/json" hidden />
+            </div>
+          </div>
+
+          <div class="settings-card danger-zone">
+            <h3>Zona de perigo</h3>
+            <button class="btn-danger" id="btnApagarTudo">🗑 Apagar todos os dados</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /pages -->
+  </div><!-- /main-wrap -->
+
+  <!-- MODAL DE LANÇAMENTO -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitulo">Novo Lançamento</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <form id="formLancamento" class="modal-form" novalidate>
+        <input type="hidden" id="fId" />
+        <input type="hidden" id="fTipo" value="despesa" />
+
+        <label>Descrição *
+          <input type="text" id="fDescricao" placeholder="Ex.: Aluguel, Salário…" required />
+        </label>
+        <div class="form-row">
+          <label>Valor (R$) *
             <input type="number" id="fValor" step="0.01" min="0.01" required />
           </label>
-          <label>Data
+          <label>Data *
             <input type="date" id="fData" required />
           </label>
+        </div>
+        <div class="form-row">
           <label>Categoria
-            <input type="text" id="fCategoria" list="categorias" placeholder="Ex.: Casa, Transporte" />
+            <input type="text" id="fCategoria" list="categorias" placeholder="Ex.: Casa, Lazer" />
             <datalist id="categorias"></datalist>
           </label>
           <label>Repetir mensalmente
             <select id="fRepetir">
-              <option value="1">Não (lançamento único)</option>
-              <option value="3">Sim, por 3 meses</option>
-              <option value="6">Sim, por 6 meses</option>
-              <option value="12">Sim, por 12 meses</option>
+              <option value="1">Não (único)</option>
+              <option value="3">3 meses</option>
+              <option value="6">6 meses</option>
+              <option value="12">12 meses</option>
             </select>
           </label>
-          <label class="check">
-            <input type="checkbox" id="fPago" /> Já está pago / recebido
-          </label>
         </div>
-        <div class="form-actions">
-          <button type="submit" class="btn primary" id="btnSalvar">Adicionar lançamento</button>
-          <button type="button" class="btn ghost" id="btnCancelar" hidden>Cancelar edição</button>
+        <label class="check-label">
+          <input type="checkbox" id="fPago" />
+          <span id="fPagoLabel">Já está pago / recebido</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="btnModalCancel">Cancelar</button>
+          <button type="submit" class="btn-action receita" id="btnModalSave">Salvar</button>
         </div>
       </form>
-
-      <div class="filters">
-        <select id="filtroTipo">
-          <option value="">Todos os tipos</option>
-          <option value="receita">Receitas</option>
-          <option value="despesa">Despesas</option>
-        </select>
-        <select id="filtroStatus">
-          <option value="">Todos os status</option>
-          <option value="pago">Pagos</option>
-          <option value="pendente">Pendentes</option>
-        </select>
-        <input type="search" id="filtroBusca" placeholder="Buscar descrição ou categoria..." />
-      </div>
-
-      <div class="box">
-        <h3>Lançamentos</h3>
-        <table class="table" id="tabelaLancamentos">
-          <thead>
-            <tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th>Status</th><th class="actions">Ações</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-        <p class="empty" id="emptyLancamentos">Nenhum lançamento cadastrado.</p>
-      </div>
-    </section>
-
-    <!-- RELATÓRIOS -->
-    <section id="tab-relatorios" class="panel">
-      <div class="box">
-        <h3>Fechamento por mês</h3>
-        <table class="table" id="tabelaRelatorio">
-          <thead>
-            <tr><th>Mês</th><th class="num">Receitas</th><th class="num">Despesas</th><th class="num">Sobra</th><th class="num">Pendentes</th><th class="num">Pago %</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-        <p class="empty" id="emptyRelatorio">Sem dados para relatório.</p>
-      </div>
-      <div class="box chart-box wide">
-        <h3>Evolução da sobra por mês</h3>
-        <canvas id="chartSobra" height="200"></canvas>
-      </div>
-      <div class="form-actions">
-        <button class="btn primary" id="btnExportCsv">Exportar lançamentos (CSV)</button>
-      </div>
-    </section>
-
-    <!-- BACKUP -->
-    <section id="tab-backup" class="panel">
-      <div class="box">
-        <h3>Backup dos dados</h3>
-        <p>Os dados ficam salvos no navegador (localStorage). Faça backup periódico em arquivo para não perder o histórico.</p>
-        <div class="form-actions">
-          <button class="btn primary" id="btnExportJson">Exportar backup (JSON)</button>
-          <button class="btn ghost" id="btnImportJson">Importar backup (JSON)</button>
-          <input type="file" id="fileImport" accept="application/json" hidden />
-          <button class="btn danger" id="btnLimpar">Apagar todos os dados</button>
-        </div>
-      </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="js/app.js"></script>
